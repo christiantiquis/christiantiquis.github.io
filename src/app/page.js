@@ -6,24 +6,32 @@ const dayToDay = ["TypeScript", "React", "Next.js", "Java", "Spring Boot", "Pyth
 const projects = [
   {
     kicker: "BST / BROWSER TOOLKIT",
-    title: "Everyday utilities. Nothing leaves the browser.",
-    body: "Search tools for text, code, JSON, and design. This site routes /tools/ to a separate Cloudflare Worker, and every tool processes data on the device.",
+    title: "Small tools. Useful every day.",
+    body: "BST Tools is my collection of 13 browser-based utilities for text, code, JSON, and design. Format JSON, compare text, convert CSV, and more. Processing stays on your device.",
     tools: ["TypeScript", "Next.js", "React"],
     href: "/tools/",
-    cta: "Open BST Tools",
+    cta: "Explore BST Tools",
     image: "/work/bst-tools.png",
     alt: "BST Tools, a directory of browser utilities for text, JSON, and code",
   },
   {
-    kicker: "TODOLIZT",
-    title: "A task list that survives a second tab.",
-    body: "Tasks stay in the browser. A backup can be previewed before it is imported, Trash keeps deleted tasks for 30 days, and a stale tab cannot overwrite a newer edit.",
+    kicker: "TODOLIZT / TASK MANAGER",
+    title: "Your tasks, a little clearer.",
+    body: "TodoLizt is a personal task manager for planning the day, custom lists, due dates, notes, and priorities. Tasks stay in the browser, with exportable backups and a 30-day trash.",
     tools: ["TypeScript", "Next.js", "React"],
     href: "https://christiantiquis.github.io/todo-list-react/",
     source: "https://github.com/christiantiquis/todo-list-react",
     cta: "Open TodoLizt",
     image: "/work/todolizt.png",
     alt: "TodoLizt, a daily task list saved in the browser",
+  },
+  {
+    kicker: "ICHON / LOGO WORKSHOP",
+    title: "A mark, made from icons.",
+    body: "Ichon is a browser workshop for logos. Search thousands of icons, combine them with shapes and type, then export SVG or PNG. Editing stays on your device.",
+    href: "https://github.com/christiantiquis/ichon",
+    cta: "View Ichon",
+    symbol: "◇",
   },
 ];
 
@@ -33,7 +41,9 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="brand-header">
         <a className="brand-home" href="#" aria-label="Chris — BST home">
-          <Image className="brand-logo-image" src="/BST.jpg" alt="BST" width={999} height={1009} unoptimized />
+          {/* Pre-generated variants work on static hosting without an image server. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand-logo-image" src="/brand/bst-300.webp" srcSet="/brand/bst-150.webp 150w, /brand/bst-300.webp 300w, /brand/bst-450.webp 450w" sizes="(max-width: 720px) 121px, 150px" alt="BST" width={999} height={1009} decoding="async" />
         </a>
         <nav className="brand-nav" aria-label="Main navigation">
           <a href="#about">About</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="/tools/">Tools</a>
@@ -79,7 +89,8 @@ export default function Home() {
         </section>
         <section className="section work-section container" id="work" aria-labelledby="work-title">
           <div className="section-heading">
-            <div><p className="eyebrow">03 / Selected work</p><h2 id="work-title">Two things I ship and use.</h2></div>
+            <div><p className="eyebrow">03 / Selected work</p><h2 id="work-title">Projects I keep using.</h2></div>
+            <p>Browser tools I built for everyday work.</p>
           </div>
           <div className="work-list">
             {projects.map((project) => (
@@ -88,15 +99,21 @@ export default function Home() {
                   <span className="small-label">{project.kicker}</span>
                   <h3>{project.title}</h3>
                   <p>{project.body}</p>
-                  <ul className="tags">{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+                  {project.tools ? <ul className="tags">{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul> : null}
                   <div className="work-actions">
                     <a className="button button-primary" href={project.href}>{project.cta} <span aria-hidden="true">↗</span></a>
                     {project.source ? <a className="text-link" href={project.source}>Source <span aria-hidden="true">↗</span></a> : null}
                   </div>
                 </div>
-                <figure className="work-shot">
-                  <Image src={project.image} alt={project.alt} width={1440} height={900} />
-                </figure>
+                {project.image ? (
+                  <figure className="work-shot">
+                    <Image src={project.image} alt={project.alt} width={1440} height={900} />
+                  </figure>
+                ) : (
+                  <figure className="work-shot work-shot-symbol" aria-hidden="true">
+                    <span className="work-symbol">{project.symbol}</span>
+                  </figure>
+                )}
               </article>
             ))}
           </div>

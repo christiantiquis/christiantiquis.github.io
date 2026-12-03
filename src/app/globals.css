@@ -338,6 +338,9 @@ h3 {
   font-size: 13px;
   padding: 10px 12px;
 }
+.work-section {
+  padding-block: 56px;
+}
 .work-list {
   display: grid;
   gap: 24px;
@@ -379,6 +382,17 @@ h3 {
   height: 340px;
   object-fit: cover;
   object-position: top center;
+}
+.work-shot-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+.work-symbol {
+  color: #9cf3d025;
+  font: 100px monospace;
+  white-space: nowrap;
 }
 .small-label {
   font: 10px monospace;
@@ -469,6 +483,9 @@ h3 {
   .work-shot img {
     height: 220px;
   }
+  .work-shot-symbol {
+    min-height: 220px;
+  }
 }
 @media(max-width: 720px) {
   .container {
@@ -537,6 +554,9 @@ nav {
   }
   .work-shot img {
     height: 200px;
+  }
+  .work-shot-symbol {
+    min-height: 200px;
   }
   .contact-section {
     padding-block: 30px 65px;
